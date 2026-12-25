@@ -41,6 +41,8 @@ test('a player can reconnect after answering and keeps their score through a ful
     new Promise(resolve => host.once('connect', resolve)),
     new Promise(resolve => player.once('connect', resolve))
   ]);
+  const time = await emitAck(player, 'time', { clientSentAt: Date.now() });
+  assert.equal(Number.isFinite(time.serverNow), true);
 
   const room = await emitAck(host, 'host:create');
   const joined = await emitAck(player, 'join', { code: room.code, name: 'Player One' });

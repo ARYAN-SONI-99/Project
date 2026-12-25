@@ -56,7 +56,7 @@ function renderQuestion(question) {
     const button = document.createElement('button');
     button.className = 'answer-option';
     button.textContent = `${String.fromCharCode(65 + index)}  ${option}`;
-    button.disabled = isHost || question.answered || question.closed;
+    button.disabled = isHost || question.answered || question.closed || Date.now() + serverOffset < question.startsAt;
     if (question.selectedIndex === index) button.classList.add('selected');
     if (question.closed && question.correctIndex === index) button.classList.add('correct');
     if (question.closed && question.selectedIndex === index && question.correctIndex !== index) button.classList.add('wrong');
@@ -84,6 +84,11 @@ async function sendAnswer(optionIndex) {
 function updateTimer() {
   if (!currentQuestion) return;
   const now = Date.now() + serverOffset;
+  const locked = isHost || currentQuestion.answered || currentQuestion.closed ||
+    now < currentQuestion.startsAt || now > currentQuestion.endsAt;
+  for (const button of $('#answer-grid').querySelectorAll('.answer-option')) {
+    button.disabled = locked;
+  }
   const bar = $('#timer-bar');
   if (now < currentQuestion.startsAt) {
     $('#time-label').textContent = 'Get ready';

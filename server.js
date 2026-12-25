@@ -138,7 +138,7 @@ function createServer({
   io.on('connection', socket => {
     socket.on('time', (payload, ack) => {
       if (typeof ack === 'function') {
-        ack({ serverNow: now(), clientSentAt: payload?.clientSentAt });
+        ack({ ok: true, serverNow: now(), clientSentAt: payload?.clientSentAt });
       }
     });
 
