@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#170d2b">
+    <title>Live Quiz Game</title>
+    <link rel="stylesheet" href="/style.css">
+  </head>
+  <body>
+    <div class="connection" id="connection" aria-live="polite">Connecting…</div>
+    <main class="shell">
+      <header class="brand">
+        <div class="brand-mark" aria-hidden="true">Q</div>
+        <div><p class="eyebrow">PLAY TOGETHER</p><h1>Live Quiz</h1></div>
+      </header>
+      <section id="welcome" class="panel welcome">
+        <p class="eyebrow">A little friendly competition</p>
+        <h2>Ready, set, quiz.</h2>
+        <p class="muted">Create a room for your friends, or jump into a game with a room code.</p>
+        <div class="welcome-actions">
+          <button class="button button-gold" id="show-host">Host a game</button>
+          <button class="button button-quiet" id="show-join">Join a game</button>
+        </div>
+      </section>
+
+      <section id="host-setup" class="panel hidden">
+        <button class="back-link" data-screen="welcome">← Home</button>
+        <p class="eyebrow">HOST A GAME</p>
+        <h2>Your room is one click away</h2>
+        <label for="host-name">Your name</label>
+        <input id="host-name" maxlength="24" placeholder="Quiz master">
+        <button class="button button-gold full" id="create-room">Create room</button>
+      </section>
+
+      <section id="join-setup" class="panel hidden">
+        <button class="back-link" data-screen="welcome">← Home</button>
+        <p class="eyebrow">JOIN A GAME</p>
+        <h2>Save your seat</h2>
+        <label for="join-code">Room code</label>
+        <input id="join-code" maxlength="6" autocomplete="off" placeholder="ABC123" class="code-input">
+        <label for="player-name">Your name</label>
+        <input id="player-name" maxlength="24" autocomplete="name" placeholder="Your name">
+        <button class="button button-gold full" id="join-room">Join game</button>
+      </section>
+
+      <section id="lobby" class="panel hidden">
+        <p class="eyebrow" id="lobby-role">ROOM CODE</p>
+        <div class="room-code" id="room-code"></div>
+        <p class="muted" id="lobby-message">Share this code with your players.</p>
+        <div class="host-question hidden" id="host-question">
+          <h3>Ask a question</h3>
+          <label for="question-text">Question</label>
+          <input id="question-text" maxlength="200" placeholder="What is the capital of France?">
+          <div class="option-editor" id="option-editor"></div>
+          <label for="correct-option">Correct answer</label>
+          <select id="correct-option">
+            <option value="0">Option 1</option><option value="1">Option 2</option>
+            <option value="2">Option 3</option><option value="3">Option 4</option>
+          </select>
+          <button class="button button-gold full" id="ask-question">Start question</button>
+          <button class="button button-quiet full" id="finish-quiz">End quiz</button>
+        </div>
+      </section>
+
+      <section id="question-screen" class="panel hidden">
+        <div class="question-meta"><span id="question-number">QUESTION</span><span id="time-label">Get ready</span></div>
+        <h2 id="question-title"></h2>
+        <div class="timer-track"><div id="timer-bar"></div></div>
+        <div id="answer-grid" class="answer-grid"></div>
+        <p id="answer-feedback" class="feedback" aria-live="polite"></p>
+        <p id="host-answer-count" class="muted hidden"></p>
+      </section>
+
+      <section id="results-screen" class="panel hidden">
+        <p class="eyebrow" id="results-kicker">NICE WORK</p>
+        <h2 id="results-title">Leaderboard</h2>
+        <p id="correct-answer" class="correct-answer"></p>
+        <ol id="leaderboard" class="leaderboard"></ol>
+        <div id="host-next" class="hidden">
+          <button class="button button-gold full" id="next-question">Ask next question</button>
+          <button class="button button-quiet full" id="finish-from-results">End quiz</button>
+        </div>
+      </section>
+
+      <section id="finished-screen" class="panel hidden">
+        <p class="eyebrow">GAME OVER</p><h2>That’s a wrap!</h2>
+        <p class="muted">Thanks for playing. The final leaderboard is below.</p>
+        <ol id="final-leaderboard" class="leaderboard"></ol>
+        <button class="button button-gold full" id="home-button">Back to home</button>
+      </section>
+      <p id="notice" class="notice" role="alert"></p>
+      <footer>Fast fingers. Sharp minds. Good times.</footer>
+    </main>
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="/app.js"></script>
+  </body>
+</html>
